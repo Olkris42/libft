@@ -6,7 +6,7 @@
 /*   By: abalea <abalea@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 12:53:32 by abalea            #+#    #+#             */
-/*   Updated: 2026/11/04 15:47:36 by abalea           ###   ########.fr       */
+/*   Updated: 2026/11/28 21:47:56 by abalea           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 
 void	*ft_memset(void *s, int c, size_t n)
 {
-	
 	while (n > 0)
 		((unsigned char *)s)[--n] = (unsigned char)c;
 	return (s);
