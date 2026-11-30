@@ -6,7 +6,7 @@
 /*   By: abalea <abalea@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 19:51:05 by abalea            #+#    #+#             */
-/*   Updated: 2026/11/29 20:00:48 by abalea           ###   ########.fr       */
+/*   Updated: 2026/11/30 18:15:39 by abalea           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 void	*ft_bzero(void *s, size_t n)
 {
 	while (n > 0)
-		((unsigned char *)s)[--n] = (unsigned char)'\0';
+		((unsigned char *)s)[--n] = (unsigned char) '\0';
 	return (s);
 }
-
