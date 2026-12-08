@@ -6,7 +6,7 @@
 /*   By: abalea <abalea@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 17:58:16 by abalea            #+#    #+#             */
-/*   Updated: 2026/12/07 20:43:50 by abalea           ###   ########.fr       */
+/*   Updated: 2026/12/08 20:12:34 by abalea           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,3 +33,6 @@ void	*ft_memchr(const void *s, int c, size_t n);
 int		ft_memcmp(const void *s1, const void *s2, size_t n);
 char	*ft_strnstr(const char *big, const char *little, size_t len);
 int		ft_atoi(const char *nptr);
+void	*ft_calloc(size_t n, size_t size);
+char	*ft_strdup(const char *s);
+int		ft_isspace(char c);

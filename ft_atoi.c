@@ -6,7 +6,7 @@
 /*   By: abalea <abalea@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 20:43:58 by abalea            #+#    #+#             */
-/*   Updated: 2026/12/07 20:55:46 by abalea           ###   ########.fr       */
+/*   Updated: 2026/12/08 19:37:52 by abalea           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,26 @@
 
 int	ft_atoi(const char *str)
 {
-	int	i;
 	int	result;
+	int	sign;
+	int	i;
 
-	i = 0;
 	result = 0;
-	while (ft_isdigit(str[i]))
+	sign = 1;
+	i = 0;
+	while (ft_isspace(str[i]))
 		i++;
-	return (result);
+	if (str[i] == '-' || str[i] == '+')
+	{
+		if (str[i] == '-')
+			sign = -1;
+		i++;
+	}
+	while (ft_isdigit(str[i]))
+	{
+		result *= 10;
+		result += (str[i] - '0');
+		i++;
+	}
+	return (result * sign);
 }
