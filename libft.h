@@ -6,7 +6,7 @@
 /*   By: abalea <abalea@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 17:58:16 by abalea            #+#    #+#             */
-/*   Updated: 2026/12/08 20:12:34 by abalea           ###   ########.fr       */
+/*   Updated: 2026/12/09 19:56:34 by abalea           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,3 +36,5 @@ int		ft_atoi(const char *nptr);
 void	*ft_calloc(size_t n, size_t size);
 char	*ft_strdup(const char *s);
 int		ft_isspace(char c);
+int		ft_min(int a, int b);
+int		ft_max(int a, int b);

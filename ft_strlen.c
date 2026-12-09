@@ -6,7 +6,7 @@
 /*   By: abalea <abalea@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 12:28:43 by abalea            #+#    #+#             */
-/*   Updated: 2026/11/12 21:55:16 by abalea           ###   ########.fr       */
+/*   Updated: 2026/12/09 20:10:32 by abalea           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,10 @@
 
 size_t	ft_strlen(const char *s)
 {
-	char	*s2;
+	size_t	i;
 
-	s2 = (char *)s;
-	while (*s2)
-		s2++;
-	return (s2 - s);
+	i = 0;
+	while (s[i])
+		i++;
+	return (i);
 }
