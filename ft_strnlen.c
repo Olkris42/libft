@@ -6,13 +6,13 @@
 /*   By: abalea <abalea@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 12:28:43 by abalea            #+#    #+#             */
-/*   Updated: 2026/12/09 20:12:00 by abalea           ###   ########.fr       */
+/*   Updated: 2026/12/09 20:44:36 by abalea           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stddef.h>
 
-size_t	ft_strlen(const char *s, size_t max)
+size_t	ft_strnlen(const char *s, size_t max)
 {
 	size_t	i;
 
