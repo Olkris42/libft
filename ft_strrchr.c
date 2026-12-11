@@ -6,26 +6,26 @@
 /*   By: abalea <abalea@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 17:43:09 by abalea            #+#    #+#             */
-/*   Updated: 2026/12/04 19:33:59 by abalea           ###   ########.fr       */
+/*   Updated: 2026/12/11 20:08:00 by abalea           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stddef.h>
+#include "libft.h"
 
 char	*ft_strrchr(const char *s, int c)
 {
-	int	i;
+	size_t	len;
 
-	i = 0;
-	while (s[i])
-		i++;
-	if ((unsigned char)c == '\0')
-		return ((char *)s + i);
-	while (i >= 0)
+	if (!s)
+		return (NULL);
+	len = ft_strlen(s) + ('\0' + 1);
+	s += ft_strlen(s);
+	while (len--)
 	{
-		if (s[i] == (unsigned char)c)
-			return ((char *)s + i);
-		i--;
+		if (*s == (unsigned char)c)
+			return ((char *)s);
+		s--;
 	}
 	return (NULL);
 }
