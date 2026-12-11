@@ -6,22 +6,25 @@
 /*   By: abalea <abalea@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 17:41:59 by abalea            #+#    #+#             */
-/*   Updated: 2026/12/01 18:57:05 by abalea           ###   ########.fr       */
+/*   Updated: 2026/12/11 23:26:45 by abalea           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stddef.h>
 
-int	ft_memcmp(const void *s1, const void *s2, size_t n)
+static int	caster(const unsigned char *s1, const unsigned char *s2, size_t n)
 {
-	size_t	i;
-
-	i = 0;
-	while (i < n)
+	while (n--)
 	{
-		if (((unsigned char *)s1)[i] != ((unsigned char *)s2)[i])
-			return (((unsigned char *)s1)[i] - ((unsigned char *)s2)[i]);
-		i++;
+		if (*s1 != *s2)
+			return (s1 - s2);
+		s1++;
+		s2++;
 	}
 	return (0);
+}
+
+int	ft_memcmp(const void *s1, const void *s2, size_t n)
+{
+	return (caster(s1, s2, n));
 }

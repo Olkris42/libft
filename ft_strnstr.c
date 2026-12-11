@@ -6,31 +6,25 @@
 /*   By: abalea <abalea@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 19:53:06 by abalea            #+#    #+#             */
-/*   Updated: 2026/12/07 20:37:56 by abalea           ###   ########.fr       */
+/*   Updated: 2026/12/11 23:44:59 by abalea           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stddef.h>
+#include "libft.h"
 
 char	*ft_strnstr(const char *big, const char *little, size_t len)
 {
-	size_t	i_big;
-	size_t	i_little;
+	size_t	little_len;
 
 	if (!*little)
 		return ((char *)big);
-	i_big = 0;
-	while ((i_big < len) && (big[i_big]))
+	little_len = ft_strlen(little);
+	while (*big && len-- >= little_len)
 	{
-		i_little = 0;
-		while (i_big + i_little < len
-			&& big[i_big + i_little] == little[i_little])
-		{
-			i_little++;
-			if (little[i_little] == '\0')
-				return ((char *)&big[i_big]);
-		}
-		i_big++;
+		if (*big == *little && !ft_strncmp(big, little, little_len))
+			return ((char *)big);
+		big++;
 	}
 	return (NULL);
 }
