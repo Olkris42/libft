@@ -6,7 +6,7 @@
 /*   By: abalea <abalea@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 17:43:09 by abalea            #+#    #+#             */
-/*   Updated: 2026/12/11 20:13:55 by abalea           ###   ########.fr       */
+/*   Updated: 2026/12/11 20:50:42 by abalea           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,12 +20,8 @@ char	*ft_strrchr(const char *s, int c)
 	if (!s)
 		return (NULL);
 	i = ft_strlen(s) + ('\0' + 1);
-	s += ft_strlen(s);
 	while (i--)
-	{
-		if (*s == (unsigned char)c)
-			return ((char *)s);
-		s--;
-	}
+		if (s[i] == (unsigned char)c)
+			return ((char *)s + i);
 	return (NULL);
 }
