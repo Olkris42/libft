@@ -6,7 +6,7 @@
 /*   By: abalea <abalea@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 01:05:12 by abalea            #+#    #+#             */
-/*   Updated: 2026/12/12 04:51:20 by abalea           ###   ########.fr       */
+/*   Updated: 2026/12/12 04:58:08 by abalea           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,11 +40,21 @@ static size_t	count_words(char const *s, char c)
 	return (word_count);
 }
 
+static size_t	get_word_len(char const *s, char c)
+{
+	char	*next_sep;
+
+	next_sep = ft_strchr(s, c);
+	if (next_sep)
+		return (next_sep - s);
+	return (ft_strlen(s));
+}
+
 char	**ft_split(char const *s, char c)
 {
 	char	**words;
 	size_t	i_words;
-	char	*s2;
+	size_t	word_len;
 
 	if (!s)
 		return (NULL);
@@ -58,13 +68,12 @@ char	**ft_split(char const *s, char c)
 			s++;
 		if (!*s)
 			break ;
-		s2 = ft_strchr(s, c);
-		if (!s2)
-			s2 = ft_strchr(s, '\0');
-		words[i_words++] = ft_substr(s, 0, s2 - s);
-		if (!words[i_words - 1])
-			return (free_on_error(words, i_words - 1));
-		s = s2;
+		word_len = get_word_len(s, c);
+		words[i_words] = ft_substr(s, 0, word_len);
+		if (!words[i_words])
+			return (free_on_error(words, i_words));
+		i_words++;
+		s += word_len;
 	}
 	return (words);
 }
