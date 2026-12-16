@@ -2,7 +2,7 @@
 
 # Description
 
-This project aims to recreate standard Libc functions from scratch. Each recreated function will be named the same as the original function, with `ft_` prepended, e.g. `ft_isalnum`.
+This project aims to recreate standard Libc functions from scratch, as well as other common C functions. Each recreated function will be named the same as the original function, with `ft_` prepended, e.g. `ft_isalnum`.
 
 The functions may not fully match the behaviour of the original ones, and are not suitable for production use.
 
@@ -31,22 +31,31 @@ When your compilator runs, it will fetch the objects (`.o`) of each `libft.a` fu
 
 The advantage of this method, is that since these individual functions were already compiled, your computer does not need to spend additional time and energy compiling them.
 
-Additionally, because each function was compiled into a separate object file (`.o`), this means that only the ones that your program actually requires have to be copied into your final executable, which makes it's final size smaller.
+Additionally, because each function was compiled into a separate object file (`.o`), this means that only the ones that your program actually requires have to be copied into your final executable, which makes its final size smaller.
 
 ---
 
 A `libft.h` file is provided, which includes the pre-written function declarations for all the functions in `libft.a`.
 
 ---
+
 # Resources
 
-- [42 (school) - Wikipedia](https://en.wikipedia.org/wiki/42_(school))
-- [Makefile tutorial](https://makefiletutorial.com/)
+LLMs were used extensively, for these scenarios :
+- Giving myself the vocabulary keys to understand function naming schemes, idiomatic code patterns, and other things that may help in memorization and improved code reading ability.
+- Training myself to understand the implementation rationale and use cases behind the functions that I needed to recreate, to understand how they need to work and why. 
+- Understanding the code of various testing libraries created by veteran 42 peers, to decifer errors, and find where in my code bugs originate.
+- Creating workflow accelerating scripts, to run basic checks on every file edit.
 
-The content on these web pages may have changed, or have become inaccessible since the completion of this project, in `[insert completion date]`.
+LLMs were used exclusively on extended thinking modes, with more fleshed out prompts, so as to avoid it starting a reply instantly and only starting to reason about it mid-way through.
+
+LLMs never touched any lines of text in my project. Neither the code, nor the README.
 
 ---
 
-# Technical choices
+Here are links to some helpful resources relating to the project:
+- [42 (school) - Wikipedia](https://en.wikipedia.org/wiki/42_(school))
+- [Makefile tutorial](https://makefiletutorial.com/)
+- [Tripouille Libft testing suite](https://github.com/Tripouille/libftTester)
+- [My personal workflow scripts](https://github.com/Olkris/FourtyTools)
 
-`TBD`
