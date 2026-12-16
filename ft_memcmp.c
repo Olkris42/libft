@@ -6,7 +6,7 @@
 /*   By: abalea <abalea@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 17:41:59 by abalea            #+#    #+#             */
-/*   Updated: 2026/12/11 23:26:45 by abalea           ###   ########.fr       */
+/*   Updated: 2026/12/16 02:43:22 by abalea           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ static int	caster(const unsigned char *s1, const unsigned char *s2, size_t n)
 	while (n--)
 	{
 		if (*s1 != *s2)
-			return (s1 - s2);
+			return (*s1 - *s2);
 		s1++;
 		s2++;
 	}
