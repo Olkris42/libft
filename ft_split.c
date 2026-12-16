@@ -58,7 +58,7 @@ char	**ft_split(char const *s, char c)
 
 	if (!s)
 		return (NULL);
-	words = calloc(count_words(s, c) + 1, sizeof(char *));
+	words = ft_calloc(count_words(s, c) + 1, sizeof(char *));
 	if (!words)
 		return (NULL);
 	i_words = 0;
