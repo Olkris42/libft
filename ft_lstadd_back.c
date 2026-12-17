@@ -6,7 +6,7 @@
 /*   By: abalea <abalea@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 21:30:23 by abalea            #+#    #+#             */
-/*   Updated: 2026/12/15 22:06:22 by abalea           ###   ########.fr       */
+/*   Updated: 2026/12/17 06:28:27 by abalea           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,8 @@
 
 void	ft_lstadd_back(t_list **lst, t_list *new)
 {
+	if (!lst || !new)
+		return ;
 	if (!*lst)
 		*lst = new;
 	else

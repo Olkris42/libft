@@ -6,7 +6,7 @@
 /*   By: abalea <abalea@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 22:32:04 by abalea            #+#    #+#             */
-/*   Updated: 2026/12/15 23:01:16 by abalea           ###   ########.fr       */
+/*   Updated: 2026/12/17 06:40:20 by abalea           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,8 @@ t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 	t_list	*new_node;
 	void	*new_content;
 
+	if (!lst || !f)
+		return (NULL);
 	new_lst = NULL;
 	while (lst)
 	{

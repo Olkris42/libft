@@ -6,14 +6,14 @@
 /*   By: abalea <abalea@learner.42.tech>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 19:51:05 by abalea            #+#    #+#             */
-/*   Updated: 2026/12/09 18:40:03 by abalea           ###   ########.fr       */
+/*   Updated: 2026/12/17 03:02:55 by abalea           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stddef.h>
 #include "libft.h"
 
-void	*ft_bzero(void *s, size_t n)
+void	ft_bzero(void *s, size_t n)
 {
-	return (ft_memset(s, '\0', n));
+	ft_memset(s, '\0', n);
 }

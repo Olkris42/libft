@@ -55,7 +55,25 @@ LLMs never touched any lines of text in my project. Neither the code, nor the RE
 
 Here are links to some helpful resources relating to the project:
 - [42 (school) - Wikipedia](https://en.wikipedia.org/wiki/42_(school))
-- [Makefile tutorial](https://makefiletutorial.com/)
-- [Tripouille Libft testing suite](https://github.com/Tripouille/libftTester)
+- [Popular Makefile tutorial website](https://makefiletutorial.com/)
+- [Libft related repositories on GitHub](https://github.com/search?q=libft&type=repositories)
 - [My personal workflow scripts](https://github.com/Olkris/FourtyTools)
+- [This README on GitHub (for 42 peers)](https://github.com/Olkris42/libft/blob/main/README.md)
+
+---
+
+# Technical choices
+
+- The `is*()` family of functions put the comparison in the return block directly, rather than using it within an if statement, as the comparison itself already returns the desired boolean (1 or 0) value that matches the expected result.
+- Multiple functions implement a caster pattern (`strchr`, `strrchr`, ... ).
+  - Usually, when variables need to be casted to a different type, we first declare new variables of the desired type inside the function body, and asign the old variable to it.
+  - With the school's strict Norminette linter, which enforces spliting variable declaration and allocation on different lines, and conversly forces a maximum of 25 lines per function, this can easily end up cramping the space for real code.
+  - Instead we can rely on the implicit casting behaviour that happens as we pass variables as arguments to another function.
+  - Concretely, we split a function into two functions, and the casting happens *in between* the functions.
+  - It also avoids inventing further confusing names that all ultimately point to the same data.
+- The countdown pattern is used in functions that have access to a maximum value.
+  - This means that instead of incrementing a value `i` until it reach a number `n`, wasting a variable declaration, and doing a mathematical operation on every loop, we simply decrease `n`.
+  - The loop keeps executing until `n` becomes `false`, or in other words, until it reaches `0`.
+  - `n` could have been obtained as an argument input to the current function, or because we had to run `strlen()` to get a size, or for any other reason, but regardless, it means we now have this precious information already available to us, so it is ideal to make use of it and avoid doing additional computations where unnescessary.
+
 
